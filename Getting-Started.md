@@ -36,34 +36,15 @@ Make a fork of the main repository https://github.com/zeldaret/oot.git and clone
 
 ## Step 5: 
 
-Navigate to the oot_src folder you just cloned. Type the following commands:
+Copy over your copy of the Debug ROM to the oot_src folder you just cloned. Rename the file to "baserom_original.z64" or "baserom_original.n64", depending on the original extension. Then in the terminal window type the following command:
 
 ```
-git submodule update --init --recursive
-make -C tools
+make setup
 ```
+
+This will generate a new ROM called "baserom.z64" that will have the overdump removed and the header patched. It will also extract the individual assets from the ROM.
 
 ## Step 6: 
-
-You will need to make a copy of the debug ROM into this folder and rename it to baserom.z64. This ROM needs to have the overdump removed (everything beyond 0x3600000).
-
-Without this overdump, the SHA1 should be `bdd50f5e84d6fe2683dac92de3fd0485c06c1b51`.
-
-Once this has been done, type:
-```
-python3 extract_baserom.py
-```
-
-This will extract all the individual files in the ROM into a newly created baserom folder.
-
-Next, type:
-```
-python3 extract_assets.py
-```
-
-This will extract the individual components of baserom files (currently just textures).
-
-## Step 7: 
 
 Type the following:
 ```
